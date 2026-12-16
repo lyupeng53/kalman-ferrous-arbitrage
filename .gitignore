@@ -22,7 +22,7 @@ contracts/*
 # 个人持仓状态，不随仓库分发
 position_state.json
 
-# 含学校、学院、学号等个人信息的 docx 稿件，按需自行决定是否纳入
+# 本地 Word 稿件，不随仓库分发
 *.docx
 
 .DS_Store
