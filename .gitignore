@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# 行情与回测产出：来自新浪财经接口，不随仓库分发
+*.csv
+*.xlsx
+
+# 逐合约缓存不入库，但保留目录说明
+contracts/*
+!contracts/README.md
+
+# 个人持仓状态，不随仓库分发
+position_state.json
+
+# 含学校、学院、学号等个人信息的 docx 稿件，按需自行决定是否纳入
+*.docx
+
+.DS_Store
+.idea/
+.vscode/

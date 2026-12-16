@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kalman-ferrous-arbitrage"
+version = "0.1.0"
+description = "Kalman-filter dynamic hedge-ratio backtest for cross-commodity futures arbitrage"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "kalman-ferrous-arbitrage contributors" }]
+keywords = ["kalman-filter", "statistical-arbitrage", "futures", "pairs-trading", "backtest"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "akshare>=1.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+kalman-backtest = "run_backtest:main"
+kalman-signal = "signal_today:main"
+kalman-build-contracts = "build_main_contracts:main"
+
+[tool.setuptools]
+py-modules = [
+    "common",
+    "run_backtest",
+    "signal_today",
+    "build_main_contracts",
+    "generate_report_charts",
+    "script",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
